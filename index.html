@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fancy Hello World</title>
+  <style>
+    :root {
+      --bg1: #0a0a1f;
+      --bg2: #1a1a2e;
+      --glow: rgba(0, 255, 200, 0.8);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto; }
+
+    body {
+      background: linear-gradient(135deg, #0a0a1f 0%, #1a1a2e 50%, #0a0a1f 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Animated backdrop dots */
+    .backdrop { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+    .orb {
+      position: absolute;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      filter: blur(0.5px);
+      opacity: 0.7;
+      mix-blend-mode: screen;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(0,120,255,.25) 40%, transparent 60%);
+      animation: float 18s ease-in-out infinite;
+    }
+    .orb.o2 { width: 240px; height: 240px; left: -60px; bottom: -60px; animation-duration: 22s; opacity: 0.6; }
+    .orb.o3 { width: 140px; height: 140px; right: -40px; top: 20%; animation-duration: 25s; opacity: 0.5; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(40px, -60px) rotate(180deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .hello {
+      font-weight: 900;
+      font-size: clamp(2.5rem, 10vw, 9rem);
+      line-height: 1.05;
+      letter-spacing: .04em;
+      padding: 0 .5rem;
+      margin: 0;
+      color: transparent;
+      background: linear-gradient(90deg, #fff, #8b5cf6, #22d3ee, #fff);
+      background-size: 200% 100%;
+      background-clip: text;
+      -webkit-background-clip: text;
+      animation: gradientShift 8s linear infinite;
+      text-shadow: 0 2px 6px rgba(0,0,0,.25), 0 0 20px rgba(0, 255, 200, .6);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      margin-top: 1rem;
+      color: rgba(255,255,255,.9);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all .6s ease;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.75ch;
+      height: 1em;
+      vertical-align: bottom;
+      background: #fff;
+      margin-left: 2px;
+      animation: blink 1s steps(1) infinite;
+      border-radius: 2px;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .credit {
+      position: fixed;
+      left: 16px; bottom: 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,.6);
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orb { animation: none; }
+      .cursor { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="orb" style="top:10%; left:15%;"></div>
+    <div class="orb o2" style="bottom:0; left:-60px;"></div>
+    <div class="orb o3" style="top:40%; right:8%;"></div>
+  </div>
+
+  <main class="stage" aria-label="Fancy Hello World stage">
+    <div>
+      <h1 id="hello" class="hello" aria-label="Hello World" role="presentation"></h1>
+      <div id="subtitle" class="subtitle" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <div class="credit">made with HTML, CSS and JS</div>
+
+  <script>
+    (function(){
+      const helloEl = document.getElementById('hello');
+      const subtitleEl = document.getElementById('subtitle');
+      const helloText = 'Hello World';
+      const subtitleText = 'from HTML · CSS · JavaScript';
+      let i = 0;
+      let j = 0;
+      const typeSpeed = 100; // ms per character for the main text
+      const typeSubtitleSpeed = 60; // ms per character for the subtitle
+
+      function typeHello() {
+        if (i < helloText.length) {
+          helloEl.textContent += helloText.charAt(i);
+          i++;
+          setTimeout(typeHello, typeSpeed);
+        } else {
+          // Reveal subtitle after a short delay
+          subtitleEl.style.opacity = '1';
+          subtitleEl.style.transform = 'translateY(0)';
+          setTimeout(typeSubtitle, 200);
+        }
+      }
+
+      function typeSubtitle() {
+        if (j < subtitleText.length) {
+          subtitleEl.textContent += subtitleText.charAt(j);
+          j++;
+          setTimeout(typeSubtitle, typeSubtitleSpeed);
+        }
+      }
+
+      // Start typing after a brief pause so the page feels alive
+      setTimeout(typeHello, 400);
+    })();
+  </script>
+</body>
+</html>
